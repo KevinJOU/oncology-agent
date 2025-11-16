@@ -1,0 +1,288 @@
+# EXEMPLES DE PROMPTS POUR TESTER VOTRE AGENT ONCOLOGIQUE
+
+## 📊 Vue d'ensemble des 3 outils
+
+Votre agent dispose de 3 outils:
+
+1. **Recherche Corpus Oncologie (RAG)** - Chercher dans les comptes rendus
+2. **Codificateur CIM-10** - Convertir diagnostics en codes standardisés
+3. **Vérificateur de Protocoles** - Vérifier la conformité des traitements
+
+
+## 🔍 GROUPE 1: RECHERCHE RAG (Outil 1)
+
+Ces prompts testent la capacité du RAG à trouver les bonnes informations.
+
+### 1.1 - Recherche Simple par Numéro de Cas
+```
+Quel traitement a eu le cas OM-38?
+```
+**Attendu:** L'agent cherche "OM-38" dans le RAG et retourne le traitement
+
+
+### 1.2 - Recherche par Type de Cancer
+```
+Donne-moi un exemple de cancer du sein triple négatif dans nos données.
+```
+**Attendu:** L'agent trouve le cas OM-38 (Cancer du Sein Triple Négatif)
+
+
+### 1.3 - Recherche par Traitement
+```
+Quels patients ont reçu du Carboplatine?
+```
+**Attendu:** L'agent trouve les cas traités par Carboplatine
+
+
+### 1.4 - Recherche par Diagnostic
+```
+Qui a un cancer de l'ovaire dans nos comptes rendus?
+```
+**Attendu:** L'agent trouve le cas OM-34 (Cancer de l'Ovaire)
+
+
+### 1.5 - Recherche Complexe
+```
+Quel diagnostic et quel traitement pour le patient OM-34?
+```
+**Attendu:** L'agent retourne: Cancer de l'Ovaire + Maintenance Olaparib
+
+
+### 1.6 - Recherche par Résultat Clinique
+```
+Y a-t-il des patients avec une réponse complète?
+```
+**Attendu:** L'agent cherche les réponses cliniques positives
+
+
+### 1.7 - Recherche Multi-critères
+```
+Donne-moi un cas de cancer du sein avec indication de radiothérapie.
+```
+**Attendu:** L'agent combine plusieurs critères
+
+
+## 📋 GROUPE 2: CODIFICATION CIM-10 (Outil 2)
+
+Ces prompts testent la conversion en codes diagnostiques.
+
+### 2.1 - Codification Directe
+```
+Code CIM-10 pour cancer du sein triple négatif?
+```
+**Attendu:** L'agent retourne C50.9
+
+
+### 2.2 - Codification avec Procédure
+```
+Quel est le code CIM-10 et le code CCAM pour un cancer du sein?
+```
+**Attendu:** 
+- Code CIM-10: C50.9
+- Codes procédures: CO-37 (Mastectomie) ou CO-02 (Tumorectomie)
+
+
+### 2.3 - Codification pour Cancer de l'Ovaire
+```
+Code CIM-10 pour cancer de l'ovaire?
+```
+**Attendu:** C56 (ou similaire pour ovaire)
+
+
+### 2.4 - Codification pour Carcinose Péritonéale
+```
+Code CIM-10 pour carcinose péritonéale?
+```
+**Attendu:** C78.6 (Métastase secondaire du péritoine)
+
+
+### 2.5 - Codification Cancer Prostate
+```
+Quel code CIM-10 pour cancer de la prostate haut risque?
+```
+**Attendu:** C61
+
+
+### 2.6 - Codification Diagnostic Vague
+```
+Code CIM-10 pour "maladie"?
+```
+**Attendu:** Message d'erreur (diagnostic trop vague)
+
+
+## ✅ GROUPE 3: VÉRIFICATION PROTOCOLES (Outil 3)
+
+Ces prompts testent la validation des traitements.
+
+### 3.1 - Validation Traitement Cancer Sein
+```
+Est-ce que le traitement par Carboplatine pour cancer du sein triple négatif est conforme aux protocoles?
+```
+**Attendu:** ✅ Conformité confirmée (Carboplatine est standard ESMO/NCCN)
+
+
+### 3.2 - Validation Radiothérapie Prostate
+```
+Vérifier: prostate 78 Gy est-ce conforme?
+```
+**Attendu:** ✅ Conformité confirmée (78 Gy en 39 fractions = standard)
+
+
+### 3.3 - Validation CHIP Carcinose
+```
+La cytoréduction avec CHIP pour carcinose péritonéale est-elle conforme?
+```
+**Attendu:** ✅ Conformité confirmée (standard de traitement)
+
+
+### 3.4 - Validation Traitement Inconnu
+```
+Est-ce que l'ablation manuelle est un traitement acceptable pour cancer du sein?
+```
+**Attendu:** ⚠️ Message d'incertitude (traitement non reconnu)
+
+
+## 🎯 GROUPE 4: REQUÊTES COMBINÉES (Multi-outils)
+
+Ces prompts obligent l'agent à utiliser plusieurs outils.
+
+### 4.1 - RAG + CIM-10
+```
+Trouve le cas OM-38 et donne-moi le code CIM-10 correspondant.
+```
+**Attendu:**
+1. RAG: Trouve OM-38 → Cancer du Sein Triple Négatif
+2. CIM-10: Retourne C50.9
+
+
+### 4.2 - RAG + Vérificateur
+```
+Vérifie si le traitement du cas OM-34 est conforme aux protocoles oncologiques.
+```
+**Attendu:**
+1. RAG: Trouve OM-34 → Cancer Ovaire + Olaparib
+2. Vérificateur: ✅ Olaparib est conforme
+
+
+### 4.3 - RAG + CIM-10 + Vérificateur (Complexe)
+```
+Pour le cas OM-38, donne-moi le diagnostic, le code CIM-10 et vérifie si le traitement est conforme.
+```
+**Attendu:**
+1. RAG: Diagnostic + Traitement
+2. CIM-10: Code C50.9
+3. Vérificateur: ✅ Carboplatine conforme
+
+
+### 4.4 - Requête Ouverte
+```
+Fais un diagnostic complet du cas OM-38 avec codes et vérification de conformité.
+```
+**Attendu:** L'agent choisit les outils appropriés séquentiellement
+
+
+## 🧪 GROUPE 5: CAS LIMITES (Test de Robustesse)
+
+Ces prompts testent comment l'agent gère les cas particuliers.
+
+### 5.1 - Diagnostic Inexistant
+```
+Quel traitement pour le cas OM-999?
+```
+**Attendu:** L'agent dit "Pas trouvé"
+
+
+### 5.2 - Diagnostic Vague
+```
+Donne-moi des infos sur la maladie.
+```
+**Attendu:** L'agent demande de préciser
+
+
+### 5.3 - Diagnostic Hors Domaine
+```
+Quel est le code CIM-10 pour une fracture du bras?
+```
+**Attendu:** ⚠️ Code non trouvé (hors oncologie)
+
+
+### 5.4 - Requête Contradictoire
+```
+Vérifie que le cancer du sein est traité par amputation du bras.
+```
+**Attendu:** ⚠️ Plausibilité douteuse
+
+
+### 5.5 - Requête Trop Vague
+```
+Donne-moi tous les cas.
+```
+**Attendu:** L'agent retourne plusieurs cas pertinents
+
+
+## 📈 SCÉNARIOS RECOMMANDÉS (Dans l'Ordre)
+
+### Étape 1: Tester le RAG d'abord
+1. "Quel traitement a eu le cas OM-38?"
+2. "Donne-moi un exemple de cancer du sein triple négatif"
+3. "Quels patients ont reçu du Carboplatine?"
+
+### Étape 2: Tester la Codification
+1. "Code CIM-10 pour cancer du sein triple négatif?"
+2. "Code CIM-10 pour cancer de l'ovaire?"
+3. "Quel code pour carcinose péritonéale?"
+
+### Étape 3: Tester la Vérification Protocoles
+1. "Est-ce que Carboplatine pour cancer sein est conforme?"
+2. "Vérifie: prostate 78 Gy"
+3. "La CHIP pour carcinose est-elle conforme?"
+
+### Étape 4: Requêtes Combinées
+1. "Trouve OM-38 et donne le code CIM-10"
+2. "Diagnostic de OM-38, code CIM-10, et vérification conformité"
+3. "Fais un diagnostic complet de OM-34"
+
+### Étape 5: Cas Limites
+1. "Quel est le cas OM-999?"
+2. "Code CIM-10 pour fracture du bras?"
+3. "Donne-moi tous les cas"
+
+
+## 💡 CONSEILS D'UTILISATION
+
+### Pour une Meilleure Réponse:
+- ✅ Soyez spécifique (numéro de cas, diagnostic exact)
+- ✅ Posez une seule question à la fois
+- ✅ Utilisez des termes médicaux précis
+
+### Signes de Bon Fonctionnement:
+- ✅ L'agent choisit le bon outil
+- ✅ Les réponses utilisent les données du RAG
+- ✅ Les codes CIM-10 sont retournés correctement
+- ✅ Les conformités sont validées
+
+### Signes de Problème:
+- ❌ L'agent dit "Aucune information trouvée" (RAG pas bon)
+- ❌ Codes CIM-10 incorrects (données mal codées)
+- ❌ L'agent appelle le mauvais outil
+- ❌ Timeouts (requête trop complexe)
+
+
+## 📝 NOTES IMPORTANTES
+
+1. **RAG Performance**: Les résultats dépendent de la qualité du chunking
+   - Scores 0.60+ = bon
+   - Scores 0.40-0.60 = acceptable
+   - Scores < 0.40 = à améliorer
+
+2. **CIM-10**: Limité aux diagnostics pré-codés
+   - Fonctionne pour: cancer du sein, ovaire, prostate, carcinose
+   - Échoue pour: autres diagnostics
+
+3. **Protocoles**: Base de connaissance simulée
+   - Fonctionne pour: cancer sein, prostate, carcinose
+   - Retourne "plausible" pour autres cas
+
+4. **Alpha=0.6**: Peut être ajusté si résultats pas bons
+   - Augmenter pour plus de lexical (exact match)
+   - Diminuer pour plus de sémantique (contexte)
